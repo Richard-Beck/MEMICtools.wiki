@@ -1,0 +1,11 @@
+Pipeline A can be run using the so-named script in the scripts folder (you may need to modify the path names in the script accordingly first). Here is an overview:
+
+* **Metadata processing.** Relevant info from the metadata (Index.xml) are extracted. These consist of mappings from microscope position in space & time to image filenames. _I don't know where the metadata file comes from or how it was generated. Some documentation for this would be nice to have._
+
+* **Zstack selection.** (N.B each well is composed of 45 adjacent fields. Each field has (2160x2160 pixels and 7 Z slices)). Within the metadata, each field has an X,Y, and Z location in space (which is a central/corner point per 2D image). The Z position of the microscope is different for every field. However, for each well the Z positions appear to be a near-linear function of the X Y position. It is therefore assumed that the well is on a gradient and that the microscope autodetects the most in-focus Z location for each field within the well. A linear model is fit across each entire well i.e. Zpos~Xpos+Ypos to learn the well gradient. Then this model is used to predict the optimal Z slice for each pizel in each image. The results are saved as maps which are integer value arrays specifying which Z-slice to take for each image. 
+
+* **Flattening.** Creates new images according to the mapping specified in Zstack selection.
+
+* ** Bounding box detection.** Bounding boxes from the object detection results are drawn and saved as tiff files. _I don't know where the object detection file comes from or how it was generated. Some documentation for this would be nice to have._
+
+***Stitching.** Takes the flattened image fields from each well and concatenates them in the X and Y directions to make a single large image for each well. Does this for both channels (fluorescent and phase), and saves them together as a multichannel tiff. Then the bounding box images are loaded and together with the 2 channel tiff image are combined into a RGB image and saved as png images.
