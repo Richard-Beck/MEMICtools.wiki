@@ -6,6 +6,6 @@ Pipeline A can be run using the so-named script in the scripts folder (you may n
 
 * **Flattening.** Creates new images according to the mapping specified in Zstack selection.
 
-* ** Bounding box detection.** Bounding boxes from the object detection results are drawn and saved as tiff files. _I don't know where the object detection file comes from or how it was generated. Some documentation for this would be nice to have._
+* **Bounding box detection.** Bounding boxes from the object detection results are drawn and saved as tiff files. _I don't know where the object detection file comes from or how it was generated. Some documentation for this would be nice to have._
 
 ***Stitching.** Takes the flattened image fields from each well and concatenates them in the X and Y directions to make a single large image for each well. Does this for both channels (fluorescent and phase), and saves them together as a multichannel tiff. Then the bounding box images are loaded and together with the 2 channel tiff image are combined into a RGB image and saved as png images.
