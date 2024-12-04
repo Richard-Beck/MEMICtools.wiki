@@ -1,1 +1,0 @@
-* Use metadata to fit plate-wide gradient
